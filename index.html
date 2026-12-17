@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluidity Labs</title>
+<meta name="claude:search" content="Landing page for Fluidity Labs, a startup building design software for liquid rocket engines. A navy page opens with a launch sequence: a to-scale rocket nozzle draws itself, the chamber glows at ignition and flow particles speed up through the throat while a ghost cursor sweeps a Mach probe along the engine. A custom cursor leaves an exhaust trail and bends a faint CFD mesh, and a scroll gauge in Mach colours sits under the menu; further down, a five-step design pipeline, screenshots of the tool, a check against published RS-25 engine data and the project status animate in as you scroll. Also known as a startup homepage or product website.">
+<meta name="description" content="Fluidity Labs builds design software for liquid rocket engines: propellant trade studies, chamber and nozzle sizing, Rao bell contours, heat flux and off-design flow.">
+<meta property="og:title" content="Fluidity Labs">
+<meta property="og:description" content="Design software for liquid rocket engines, from propellant choice to nozzle flow.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js');addEventListener('error',function(e){if(!/ResizeObserver/.test(e.message||''))d.classList.add('safe')})}})();
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0b1630;--band:#0f1d3c;--line:#2a3b60;--mist:#bfcadd;--ink:#fff;--blue:#3fa9f5;--orange:#f47230;--amber:#ffb547;--head:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;--gut:max(5vw,16px);--ease:cubic-bezier(.2,.75,.15,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p,ul,ol,figure,h1,h2,h3{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.05;letter-spacing:.005em}
+h1{font-size:clamp(36px,4.8vw,52px);max-width:19ch}
+h2{font-size:clamp(30px,3.6vw,44px);max-width:20ch}
+h3{font-size:22px;line-height:1.15}
+.band{padding:clamp(48px,7vw,104px) var(--gut)}
+.alt{background:var(--band)}
+.wrap{max-width:1240px;margin-inline:auto}
+.small{font-size:14px;color:var(--mist)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--orange);color:#1a0b03;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .3s var(--ease),background-color .2s}
+.btn:hover{background:#ff8645}
+.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ghost:hover{background:rgba(255,255,255,.06)}
+
+/* sticky top bar */
+.top{position:sticky;top:0;z-index:60;padding:10px var(--gut);transition:background-color .3s,box-shadow .3s}
+.top.stuck{background:rgba(11,22,48,.94);box-shadow:0 1px 0 var(--line)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--blue),var(--orange) 55%,var(--amber));transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
+nav{display:flex;align-items:center;gap:24px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 21px/1 var(--head);letter-spacing:.06em;white-space:nowrap}
+.brand svg{width:40px;height:35px;flex:none}
+.brand b{color:var(--orange);font-weight:500}
+.links{display:flex;gap:28px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mist);padding:12px 0}
+.links a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:480px){nav .btn{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:0;padding-bottom:0}
+#mesh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 52%,transparent 88%);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 52%,transparent 88%)}
+.hero>:not(#mesh){position:relative}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:end;padding-top:clamp(28px,6vw,84px)}
+.lede{color:var(--mist);max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}}
+.engine{margin:clamp(28px,4vw,56px) calc(-1 * var(--gut)) 0}
+.engine canvas{display:block;width:100%;height:240px;touch-action:pan-y;cursor:crosshair}
+#read{min-height:4.8em;margin-top:6px;font-size:15px;color:var(--mist);max-width:1240px}
+#read b{color:var(--ink);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:28px 32px;padding:28px 0 clamp(48px,6vw,80px);border-top:1px solid var(--line);margin-top:20px}
+.figs b{display:block;font:600 clamp(32px,3.4vw,44px)/1 var(--head);font-variant-numeric:tabular-nums}
+.figs b small{font-size:.5em;font-weight:500;color:var(--mist);margin-left:4px}
+.figs span{display:block;margin-top:8px;font-size:15px;color:var(--mist);max-width:24ch}
+
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 56px;align-items:end}
+.head p{color:var(--mist);max-width:52ch}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* pipeline */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 28px;margin-top:clamp(36px,5vw,64px);position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--blue) 0 38%,var(--orange) 62%,var(--amber));transition:clip-path 1.8s cubic-bezier(.5,0,.2,1);clip-path:inset(0 0 0 0)}
+.steps li{position:relative;padding-top:52px}
+.steps li::before{content:attr(data-n);position:absolute;top:0;left:0;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:var(--band);border:2px solid var(--c);font:600 16px/1 var(--head);z-index:1;transition:transform .6s var(--ease),box-shadow .6s,border-color .6s;transition-delay:calc(var(--n) * .32s)}
+.steps.in li::before{box-shadow:0 0 0 6px rgba(255,255,255,.04),0 0 18px -2px var(--c)}
+.steps li>*{transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--n) * .32s + .12s)}
+.steps p{margin-top:10px;color:var(--mist);font-size:16px}
+@media(max-width:1000px){
+ .steps{grid-template-columns:minmax(0,1fr);gap:36px}
+ .steps::before{left:15px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--blue) 0 38%,var(--orange) 62%,var(--amber))}
+ .steps li{padding:4px 0 0 56px}
+ .steps p{max-width:60ch}
+}
+.trade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px;margin-top:clamp(40px,5vw,64px);padding-top:28px;border-top:1px solid var(--line);align-items:start}
+.trade p{margin-top:8px;max-width:44ch}
+@media(max-width:860px){.trade{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:14px}
+.bar{font-size:15px;color:var(--mist)}
+.bar div{display:flex;justify-content:space-between;gap:8px}
+.bar i{display:block;height:10px;margin-top:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:5px;background:var(--mist);transition:width 1.3s var(--ease);transition-delay:calc(var(--n) * .15s + .2s)}
+.bar.on{color:var(--ink)}
+.bar.on i::after{background:linear-gradient(90deg,var(--orange),var(--amber))}
+
+/* tool */
+.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;margin-top:clamp(36px,5vw,64px);align-items:start}
+.shots img{border-radius:10px;box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(2,6,18,.55);transition:transform .6s var(--ease)}
+.shots figcaption{margin-top:14px;font-size:15px;color:var(--mist);max-width:60ch}
+@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
+
+/* validation */
+.check{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:center}
+.check .txt p{margin-top:18px;color:var(--mist);max-width:56ch}
+@media(max-width:900px){.check{grid-template-columns:minmax(0,1fr)}}
+.scale{position:relative;height:222px;margin-inline:24px}
+.scale .axis{position:absolute;left:0;right:0;top:108px;height:2px;background:var(--line)}
+.scale .rng{position:absolute;top:84px;height:50px;border-radius:6px;background:rgba(63,169,245,.22);box-shadow:inset 0 0 0 1.5px rgba(63,169,245,.75);transform-origin:left;transition:transform 1.2s var(--ease) .2s}
+.scale .pub{position:absolute;top:44px;width:3px;height:100px;margin-left:-1.5px;background:var(--orange);border-radius:2px;transform-origin:bottom;transition:transform .7s var(--ease) 1.1s;box-shadow:0 0 14px rgba(244,114,48,.6)}
+.scale .lbl{position:absolute;font-size:15px;line-height:1.25;white-space:nowrap;transition:opacity .6s 1.3s}
+.scale .lbl b{font:600 20px/1.1 var(--head);display:block}
+.scale .tick{position:absolute;top:198px;font-size:13px;color:var(--mist);transform:translateX(-50%);white-space:nowrap}
+.scale .tick::before{content:"";position:absolute;left:50%;top:-93px;width:1px;height:10px;background:var(--mist)}
+
+/* status */
+.status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:clamp(32px,4vw,48px)}
+.status li{padding-top:18px;border-top:3px solid var(--c)}
+.status h3{font-size:20px}
+.status p{margin-top:8px;color:var(--mist);max-width:56ch}
+@media(max-width:760px){.status{grid-template-columns:minmax(0,1fr)}}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(56px,7vw,96px);padding:clamp(28px,4vw,44px);border-radius:12px;background:#15284f}
+.cta p{color:var(--mist);margin-top:8px}
+footer{padding:28px var(--gut) 40px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+footer a.small{color:var(--mist)}
+
+/* motion: only when the viewer allows it (.js), undone by .safe if a script fails */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transition:transform .9s var(--ease);transition-delay:calc(var(--i) * 45ms + var(--d,0s))}
+[data-rv=fade]{transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js:not(.safe) [data-rv=split]:not(.in) .w>span{transform:translateY(108%)}
+.js:not(.safe) [data-rv=fade]:not(.in){opacity:0;transform:translateY(16px)}
+.js:not(.safe) .steps:not(.in)::before{clip-path:inset(0 100% 0 0)}
+.js:not(.safe) .steps:not(.in) li::before{transform:scale(.4);border-color:var(--line)}
+.js:not(.safe) .steps:not(.in) li>*{opacity:0;transform:translateY(12px)}
+.js:not(.safe) .trade:not(.in) .bar i::after{width:0}
+.js:not(.safe) .scale:not(.in) .rng{transform:scaleX(0)}
+.js:not(.safe) .scale:not(.in) .pub{transform:scaleY(0)}
+.js:not(.safe) .scale:not(.in) .lbl{opacity:0}
+/* a pulse runs along the pipeline and passes behind each step */
+.js .steps::after{content:"";position:absolute;top:12px;left:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(255,181,71,.75);opacity:0;z-index:0}
+.js .steps.in::after{animation:pulse 4.8s linear 1.9s infinite both}
+@keyframes pulse{0%{left:0;opacity:0}8%,92%{opacity:1}100%{left:calc(100% - 9px);opacity:0}}
+@media(max-width:1000px){.js:not(.safe) .steps:not(.in)::before{clip-path:inset(0 0 100% 0)}.js .steps::after{left:12px;top:0}.js .steps.in::after{animation-name:pulsev}}
+@keyframes pulsev{0%{top:0;opacity:0}8%,92%{opacity:1}100%{top:calc(100% - 9px);opacity:0}}
+/* custom cursor (mouse only) */
+.cc,.cc *{cursor:none!important}
+.cdot,.cring{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%;opacity:0;transition:opacity .2s}
+.cdot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
+.cring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(191,202,221,.75);transition:opacity .2s,width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),border-radius .3s,background-color .3s,border-color .3s}
+.cring.link{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(244,114,48,.14);border-color:var(--orange)}
+.cring.probe{width:14px;height:56px;margin:-28px 0 0 -7px;border-radius:7px;border-color:#fff}
+#trail{position:fixed;left:0;top:0;pointer-events:none;z-index:99}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="12 20 186 160"><defs><linearGradient id="gA1" gradientUnits="userSpaceOnUse" x1="22" x2="194" y1="0" y2="0"><stop offset="0" stop-color="#3fa9f5"/><stop offset="0.36" stop-color="#3fa9f5"/><stop offset="0.6" stop-color="#f47230"/><stop offset="0.8" stop-color="#ffb547"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient><linearGradient id="gAf1" gradientUnits="userSpaceOnUse" x1="158" x2="190" y1="0" y2="0"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs><path d="M35.60,122.18 L37.30,122.18 L39.00,122.18 L40.70,122.18 L42.40,122.18 L44.10,122.18 L45.80,122.18 L47.50,122.14 L49.20,121.91 L50.90,121.47 L52.60,120.85 L54.30,120.06 L56.00,119.12 L57.70,118.07 L59.40,116.94 L61.10,115.76 L62.80,114.58 L64.50,113.42 L66.20,112.33 L67.90,111.35 L69.60,110.50 L71.30,109.80 L73.00,109.29 L74.70,108.98 L76.40,108.87 L78.10,109.91 L79.80,110.92 L81.50,111.89 L83.20,112.84 L84.90,113.76 L86.60,114.65 L88.30,115.51 L90.00,116.34 L91.70,117.14 L93.40,117.91 L95.10,118.66 L96.80,119.38 L98.50,120.07 L100.20,120.73 L101.90,121.37 L103.60,121.98 L105.30,122.56 L107.00,123.12 L108.70,123.65 L110.40,124.16 L112.10,124.64 L113.80,125.10 L115.50,125.54 L117.20,125.95 L118.90,126.33 L120.60,126.70 L122.30,127.04 L124.00,127.36 L125.70,127.66 L127.40,127.94 L129.10,128.19 L130.80,128.43 L132.50,128.65 L134.20,128.84 L135.90,129.02 L137.60,129.18 L139.30,129.32 L141.00,129.45 L142.70,129.56 L144.40,129.65 L146.10,129.73 L147.80,129.79 L149.50,129.85 L151.20,129.88 L152.90,129.91 L154.60,129.93 L156.30,129.94 L158.00,129.94 L192.00,134.13" fill="none" stroke="url(#gA1)" stroke-width="7" stroke-linecap="round"/><path d="M35.60,100.00 L37.30,100.00 L39.00,100.00 L40.70,100.00 L42.40,100.00 L44.10,100.00 L45.80,100.00 L47.50,100.00 L49.20,100.00 L50.90,100.00 L52.60,100.00 L54.30,100.00 L56.00,100.00 L57.70,100.00 L59.40,100.00 L61.10,100.00 L62.80,100.00 L64.50,100.00 L66.20,100.00 L67.90,100.00 L69.60,100.00 L71.30,100.00 L73.00,100.00 L74.70,100.00 L76.40,100.00 L78.10,100.00 L79.80,100.00 L81.50,100.00 L83.20,100.00 L84.90,100.00 L86.60,100.00 L88.30,100.00 L90.00,100.00 L91.70,100.00 L93.40,100.00 L95.10,100.00 L96.80,100.00 L98.50,100.00 L100.20,100.00 L101.90,100.00 L103.60,100.00 L105.30,100.00 L107.00,100.00 L108.70,100.00 L110.40,100.00 L112.10,100.00 L113.80,100.00 L115.50,100.00 L117.20,100.00 L118.90,100.00 L120.60,100.00 L122.30,100.00 L124.00,100.00 L125.70,100.00 L127.40,100.00 L129.10,100.00 L130.80,100.00 L132.50,100.00 L134.20,100.00 L135.90,100.00 L137.60,100.00 L139.30,100.00 L141.00,100.00 L142.70,100.00 L144.40,100.00 L146.10,100.00 L147.80,100.00 L149.50,100.00 L151.20,100.00 L152.90,100.00 L154.60,100.00 L156.30,100.00 L158.00,100.00 L192.00,100.00" fill="none" stroke="url(#gA1)" stroke-width="7" stroke-linecap="round"/><path d="M35.60,77.82 L37.30,77.82 L39.00,77.82 L40.70,77.82 L42.40,77.82 L44.10,77.82 L45.80,77.82 L47.50,77.86 L49.20,78.09 L50.90,78.53 L52.60,79.15 L54.30,79.94 L56.00,80.88 L57.70,81.93 L59.40,83.06 L61.10,84.24 L62.80,85.42 L64.50,86.58 L66.20,87.67 L67.90,88.65 L69.60,89.50 L71.30,90.20 L73.00,90.71 L74.70,91.02 L76.40,91.13 L78.10,90.09 L79.80,89.08 L81.50,88.11 L83.20,87.16 L84.90,86.24 L86.60,85.35 L88.30,84.49 L90.00,83.66 L91.70,82.86 L93.40,82.09 L95.10,81.34 L96.80,80.62 L98.50,79.93 L100.20,79.27 L101.90,78.63 L103.60,78.02 L105.30,77.44 L107.00,76.88 L108.70,76.35 L110.40,75.84 L112.10,75.36 L113.80,74.90 L115.50,74.46 L117.20,74.05 L118.90,73.67 L120.60,73.30 L122.30,72.96 L124.00,72.64 L125.70,72.34 L127.40,72.06 L129.10,71.81 L130.80,71.57 L132.50,71.35 L134.20,71.16 L135.90,70.98 L137.60,70.82 L139.30,70.68 L141.00,70.55 L142.70,70.44 L144.40,70.35 L146.10,70.27 L147.80,70.21 L149.50,70.15 L151.20,70.12 L152.90,70.09 L154.60,70.07 L156.30,70.06 L158.00,70.06 L192.00,65.87" fill="none" stroke="url(#gA1)" stroke-width="7" stroke-linecap="round"/><path d="M158.00,171.28 L156.87,171.28 L155.73,171.27 L154.60,171.26 L153.47,171.23 L152.33,171.20 L151.20,171.15 L150.07,171.09 L148.93,171.02 L147.80,170.94 L146.67,170.84 L145.53,170.73 L144.40,170.60 L143.27,170.46 L142.13,170.29 L141.00,170.12 L139.87,169.92 L138.73,169.71 L137.60,169.48 L136.47,169.23 L135.33,168.96 L134.20,168.67 L133.07,168.37 L131.93,168.04 L130.80,167.69 L129.67,167.32 L128.53,166.93 L127.40,166.52 L126.27,166.08 L125.13,165.62 L124.00,165.14 L122.87,164.64 L121.73,164.12 L120.60,163.57 L119.47,162.99 L118.33,162.40 L117.20,161.78 L116.07,161.13 L114.93,160.46 L113.80,159.76 L112.67,159.04 L111.53,158.30 L110.40,157.52 L109.27,156.72 L108.13,155.90 L107.00,155.04 L105.87,154.16 L104.73,153.26 L103.60,152.32 L102.47,151.36 L101.33,150.37 L100.20,149.36 L99.07,148.31 L97.93,147.24 L96.80,146.13 L95.67,145.00 L94.53,143.84 L93.40,142.65 L92.27,141.43 L91.13,140.18 L90.00,138.90 L88.87,137.59 L87.73,136.25 L86.60,134.87 L85.47,133.47 L84.33,132.04 L83.20,130.57 L82.07,129.08 L80.93,127.55 L79.80,125.99 L78.67,124.40 L77.53,122.78 L76.40,121.12 L75.27,121.23 L74.13,121.57 L73.00,122.12 L71.87,122.88 L70.73,123.84 L69.60,124.99 L68.47,126.31 L67.33,127.77 L66.20,129.37 L65.07,131.07 L63.93,132.86 L62.80,134.71 L61.67,136.58 L60.53,138.47 L59.40,140.33 L58.27,142.14 L57.13,143.88 L56.00,145.52 L54.87,147.05 L53.73,148.42 L52.60,149.64 L51.47,150.68 L50.33,151.52 L49.20,152.16 L48.07,152.58 L46.93,152.78 L45.80,152.80 L44.67,152.80 L43.53,152.80 L42.40,152.80 L41.27,152.80 L40.13,152.80 L39.00,152.80 L37.87,152.80 L36.73,152.80 L35.60,152.80 L34.47,152.80 L33.33,152.80 L32.20,152.80 L31.07,152.80 L29.93,152.80 L28.80,152.80 L27.67,152.80 L26.53,152.80 L25.40,152.80 L24.27,152.80 L23.13,152.80 L22.00,152.80 L22.00,47.20 L23.13,47.20 L24.27,47.20 L25.40,47.20 L26.53,47.20 L27.67,47.20 L28.80,47.20 L29.93,47.20 L31.07,47.20 L32.20,47.20 L33.33,47.20 L34.47,47.20 L35.60,47.20 L36.73,47.20 L37.87,47.20 L39.00,47.20 L40.13,47.20 L41.27,47.20 L42.40,47.20 L43.53,47.20 L44.67,47.20 L45.80,47.20 L46.93,47.22 L48.07,47.42 L49.20,47.84 L50.33,48.48 L51.47,49.32 L52.60,50.36 L53.73,51.58 L54.87,52.95 L56.00,54.48 L57.13,56.12 L58.27,57.86 L59.40,59.67 L60.53,61.53 L61.67,63.42 L62.80,65.29 L63.93,67.14 L65.07,68.93 L66.20,70.63 L67.33,72.23 L68.47,73.69 L69.60,75.01 L70.73,76.16 L71.87,77.12 L73.00,77.88 L74.13,78.43 L75.27,78.77 L76.40,78.88 L77.53,77.22 L78.67,75.60 L79.80,74.01 L80.93,72.45 L82.07,70.92 L83.20,69.43 L84.33,67.96 L85.47,66.53 L86.60,65.13 L87.73,63.75 L88.87,62.41 L90.00,61.10 L91.13,59.82 L92.27,58.57 L93.40,57.35 L94.53,56.16 L95.67,55.00 L96.80,53.87 L97.93,52.76 L99.07,51.69 L100.20,50.64 L101.33,49.63 L102.47,48.64 L103.60,47.68 L104.73,46.74 L105.87,45.84 L107.00,44.96 L108.13,44.10 L109.27,43.28 L110.40,42.48 L111.53,41.70 L112.67,40.96 L113.80,40.24 L114.93,39.54 L116.07,38.87 L117.20,38.22 L118.33,37.60 L119.47,37.01 L120.60,36.43 L121.73,35.88 L122.87,35.36 L124.00,34.86 L125.13,34.38 L126.27,33.92 L127.40,33.48 L128.53,33.07 L129.67,32.68 L130.80,32.31 L131.93,31.96 L133.07,31.63 L134.20,31.33 L135.33,31.04 L136.47,30.77 L137.60,30.52 L138.73,30.29 L139.87,30.08 L141.00,29.88 L142.13,29.71 L143.27,29.54 L144.40,29.40 L145.53,29.27 L146.67,29.16 L147.80,29.06 L148.93,28.98 L150.07,28.91 L151.20,28.85 L152.33,28.80 L153.47,28.77 L154.60,28.74 L155.73,28.73 L156.87,28.72 L158.00,28.72" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<div class="top">
+ <nav class="wrap" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Fluidity Labs home"><svg aria-hidden="true"><use href="#mark"/></svg><span>FLUIDITY <b>LABS</b></span></a>
+  <div class="links"><a href="#how">How it works</a><a href="#tool">The tool</a><a href="#check">Validation</a><a href="#status">Status</a></div>
+  <a class="btn" href="https://www.linkedin.com/company/fluiditylabs" target="_blank" rel="noopener">Follow on LinkedIn</a>
+ </nav>
+</div>
+
+<header class="band hero">
+ <canvas id="mesh" aria-hidden="true"></canvas>
+ <div class="intro wrap">
+  <h1 data-rv="split" style="--d:.1s">Rocket engine design, from propellant choice to nozzle flow</h1>
+  <div>
+   <p class="lede" data-rv="fade" style="--d:.45s">Fluidity Labs builds design software for liquid rocket engines. Set the thrust, chamber pressure and propellants, and get a sized thrust chamber, a nozzle contour ready to mesh, wall heat flux and off-design behaviour.</p>
+   <div class="ctas" data-rv="fade" style="--d:.6s"><a class="btn" href="https://www.linkedin.com/company/fluiditylabs" target="_blank" rel="noopener">Follow on LinkedIn</a><a class="btn ghost" href="#how">See how it works</a></div>
+  </div>
+ </div>
+
+ <figure class="engine">
+  <canvas id="flow" role="img" aria-label="Animated cross-section of a rocket thrust chamber and bell nozzle, drawn to scale. Flow particles move slowly and in blue through the chamber, turn orange as they pass Mach 1 at the throat, and leave the nozzle at Mach 3.31."></canvas>
+ </figure>
+ <div class="wrap">
+  <p id="read" aria-live="polite">The tool's own design, drawn to scale: a LOX/methane engine at 7 MPa chamber pressure, sized below. Particles move at the local flow speed from its quasi-1D solution, slowed 2,500 times. Point at the engine to read the flow there.</p>
+  <ul class="figs" data-rv="fade">
+   <li><b>100<small>kN</small></b><span>thrust at sea level, 112.6 kN in vacuum</span></li>
+   <li><b>306<small>s</small></b><span>ideal specific impulse at sea level, 344.6 s in vacuum</span></li>
+   <li><b>33.3<small>kg/s</small></b><span>propellant flow at mixture ratio 3.0</span></li>
+   <li><b>18.9<small>%</small></b><span>shorter than a 15° cone, using a Rao 80 % bell</span></li>
+   <li><b>≈58<small>MW/m²</small></b><span>peak wall heat flux just before the throat, a Bartz estimate</span></li>
+  </ul>
+ </div>
+</header>
+
+<section class="band alt" id="how">
+ <div class="wrap">
+  <div class="head"><h2 data-rv="split">One pipeline, from chemistry to contour</h2><p data-rv="fade" style="--d:.25s">Each step feeds the next, so changing one input updates everything after it.</p></div>
+  <ol class="steps" data-rv="steps">
+   <li data-n="1" style="--c:var(--blue);--n:0"><h3>Choose propellants</h3><p>Sweeps LOX with RP-1, methane and hydrogen across mixture ratio using NASA's CEA chemistry, in shifting equilibrium and frozen flow.</p></li>
+   <li data-n="2" style="--c:var(--blue);--n:1"><h3>Size the chamber</h3><p>Thrust coefficient, throat area and mass flow from the chemistry, then a chamber sized from its characteristic length L*, with the volume integrated along the real wall.</p></li>
+   <li data-n="3" style="--c:#9fb4d6;--n:2"><h3>Shape the nozzle</h3><p>A Rao thrust-optimised bell at 80 % length and a 15° cone to compare, exported as wall coordinates ready to mesh.</p></li>
+   <li data-n="4" style="--c:var(--orange);--n:3"><h3>Estimate heat flux</h3><p>The Bartz correlation along the wall finds the peak heat load near the throat, with its sensitivity to wall temperature.</p></li>
+   <li data-n="5" style="--c:var(--amber);--n:4"><h3>Check off-design</h3><p>Quasi-1D flow at any ambient pressure: over- and under-expansion, a normal shock inside the nozzle and Summerfield's separation criterion.</p></li>
+  </ol>
+  <div class="trade" data-rv="bars">
+   <div><h3>Propellant trade at 7 MPa</h3><p class="small">Peak sea-level specific impulse, each nozzle expanded to sea-level pressure, shifting equilibrium. Methane drives the engine above.</p></div>
+   <div class="bars" role="img" aria-label="Peak sea-level specific impulse at 7 MPa: LOX/RP-1 300.4 s, LOX/methane 309.6 s, LOX/hydrogen 389.6 s">
+    <div class="bar" style="--w:75.1%;--n:0"><div><span>LOX/RP-1</span><span>300.4 s</span></div><i></i></div>
+    <div class="bar on" style="--w:77.4%;--n:1"><div><span>LOX/methane</span><span>309.6 s</span></div><i></i></div>
+    <div class="bar" style="--w:97.4%;--n:2"><div><span>LOX/hydrogen</span><span>389.6 s</span></div><i></i></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tool">
+ <div class="wrap">
+  <div class="head"><h2 data-rv="split">A design tool that shows its working</h2><p data-rv="fade" style="--d:.25s">Seven views cover the propellant trade, each sizing step with its equation, nozzle shapes, heat flux, off-design cases, the RS-25 check and a mesh-convergence calculator. The contours, flow theory and heat-flux data for the current design download in one click, ready for CFD.</p></div>
+  <div class="shots">
+   <figure data-rv="fade"><img src="assets/gui_home.png" width="1440" height="885" alt="The design tool: design inputs in a sidebar, a to-scale nozzle shaded by Mach number, and tables of performance, flow and geometry."><figcaption>Design inputs on the left. The nozzle is drawn to scale and shaded by Mach number, with performance, flow and geometry below.</figcaption></figure>
+   <figure data-rv="fade" style="--d:.15s"><img src="assets/gui_off_design.png" width="1100" height="785" alt="Off-design view: a warning that a normal shock sits inside the nozzle, and a pressure plot along the nozzle showing the predicted separation point and the shock."><figcaption>An off-design case at 0.34 MPa chamber pressure: a normal shock sits inside the nozzle, and Summerfield's criterion predicts the flow separates before it.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="check">
+ <div class="wrap check">
+  <div class="txt">
+   <h2 data-rv="split">Checked against the <span style="white-space:nowrap">RS-25</span></h2>
+   <p data-rv="fade" style="--d:.2s">At the Space Shuttle main engine's published operating point (2,994 psia chamber pressure, mixture ratio 6.03, area ratio 69), the tool brackets the published vacuum specific impulse: frozen flow comes out 0.4 % low and shifting equilibrium 2.3 % high.</p>
+   <p class="small" data-rv="fade" style="--d:.3s">Published data: L3Harris RS-25 data sheet (2024); K. P. Van Hooser and D. P. Bradley, AIAA SPACE 2011. 81 automated tests cover the gas dynamics, geometry and chemistry, and the mesh-convergence calculator reproduces the worked example in Celik et al. (2008).</p>
+  </div>
+  <div class="scale" data-rv="scale" role="img" aria-label="Vacuum specific impulse scale from 445 to 465 seconds. The tool's prediction band runs from 450.5 s (frozen) to 462.8 s (equilibrium). The published 452.3 s lies inside it.">
+   <div class="axis"></div>
+   <div class="rng" style="left:27.5%;width:61.5%"></div>
+   <div class="pub" style="left:36.5%"></div>
+   <div class="lbl" style="left:36.5%;top:0;transform:translateX(-12px)"><b>452.3 s published</b>RS-25 at 109 % power</div>
+   <div class="lbl" style="left:27.5%;top:142px"><b>450.5 s</b>frozen</div>
+   <div class="lbl" style="left:89%;top:142px;transform:translateX(-100%);text-align:right"><b>462.8 s</b>equilibrium</div>
+   <div class="tick" style="left:0">445 s</div><div class="tick" style="left:25%">450</div><div class="tick" style="left:50%">455</div><div class="tick" style="left:75%">460</div><div class="tick" style="left:100%">465</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="status">
+ <div class="wrap">
+  <h2 data-rv="split">Where it stands</h2>
+  <ul class="status">
+   <li data-rv="fade" style="--c:var(--blue)"><h3>Working now</h3><p>The full design pipeline in an app that runs in your browser, with design files to export for meshing.</p></li>
+   <li data-rv="fade" style="--c:var(--orange);--d:.15s"><h3>In progress</h3><p>CFD verification of the bell nozzle: 2D axisymmetric simulations compared with the quasi-1D theory, with a mesh-convergence study and off-design cases, including a shock inside the nozzle.</p></li>
+  </ul>
+  <div class="cta" data-rv="fade">
+   <div><h2>Follow the build</h2><p>Updates on Fluidity Labs and the tool as it grows.</p></div>
+   <a class="btn" href="https://www.linkedin.com/company/fluiditylabs" target="_blank" rel="noopener">Follow on LinkedIn</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Fluidity Labs, back to top"><svg aria-hidden="true"><use href="#mark"/></svg><span>FLUIDITY <b>LABS</b></span></a>
+  <p class="small">© 2026 Fluidity Labs</p>
+  <a class="small" href="https://www.linkedin.com/company/fluiditylabs" target="_blank" rel="noopener">Fluidity Labs on LinkedIn</a>
+ </div>
+</footer>
+
+<script>
+{
+const root=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer: fine)');
+const motion=()=>root.classList.contains('js')&&!still.matches;
+const RAMP=[[0,63,169,245],[0.92,63,169,245],[1.35,244,114,48],[3.4,255,181,71]];
+function rgb(M){
+ for(let i=1;i<RAMP.length;i++){const b=RAMP[i];if(M<=b[0]||i===RAMP.length-1){const a=RAMP[i-1],f=Math.min(1,Math.max(0,(M-a[0])/(b[0]-a[0])));return[1,2,3].map(k=>Math.round(a[k]+(b[k]-a[k])*f))}}
+}
+const n0=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
+
+/* ---------- the engine: real quasi-1D solution of the tool's design ---------- */
+const D=[[-338.58,92.07,0.2032,0.9768,0.99711],[-332.54,92.07,0.2032,0.9768,0.99711],[-326.5,92.07,0.2032,0.9768,0.99711],[-320.46,92.07,0.2032,0.9768,0.99711],[-314.42,92.07,0.2032,0.9768,0.99711],[-308.38,92.07,0.2032,0.9768,0.99711],[-302.34,92.07,0.2032,0.9768,0.99711],[-296.3,92.07,0.2032,0.9768,0.99711],[-290.26,92.07,0.2032,0.9768,0.99711],[-284.22,92.07,0.2032,0.9768,0.99711],[-278.18,92.07,0.2032,0.9768,0.99711],[-272.14,92.07,0.2032,0.9768,0.99711],[-266.1,92.07,0.2032,0.9768,0.99711],[-260.06,92.07,0.2032,0.9768,0.99711],[-254.02,92.07,0.2032,0.9768,0.99711],[-247.98,92.07,0.2032,0.9768,0.99711],[-241.94,92.07,0.2032,0.9768,0.99711],[-235.9,92.07,0.2032,0.9768,0.99711],[-229.86,92.07,0.2032,0.9768,0.99711],[-223.82,92.07,0.2032,0.9768,0.99711],[-217.78,92.07,0.2032,0.9768,0.99711],[-211.74,92.07,0.2032,0.9768,0.99711],[-205.7,92.07,0.2032,0.9768,0.99711],[-199.66,92.07,0.2032,0.9768,0.99711],[-193.62,92.07,0.2032,0.9768,0.99711],[-187.58,92.07,0.2032,0.9768,0.99711],[-181.53,92.07,0.2032,0.9768,0.99711],[-175.49,92.07,0.2032,0.9768,0.99711],[-169.45,92.07,0.2032,0.9768,0.99711],[-163.41,92.07,0.2032,0.9768,0.99711],[-157.37,92.07,0.2032,0.9768,0.99711],[-151.33,92.07,0.2032,0.9768,0.99711],[-145.29,92.07,0.2032,0.9768,0.99711],[-139.25,92.07,0.2032,0.9768,0.99711],[-133.21,92.07,0.2032,0.9768,0.99711],[-127.17,92.07,0.2032,0.9768,0.99711],[-121.13,92.07,0.2032,0.9768,0.99711],[-115.09,92.07,0.2032,0.9768,0.99711],[-109.05,92.07,0.2032,0.9768,0.99711],[-103.01,92.07,0.2032,0.9768,0.99711],[-102.3,92.07,0.2032,0.9768,0.99711],[-101.59,92.05,0.2033,0.9767,0.99711],[-100.87,92.03,0.2034,0.9767,0.9971],[-100.16,92.0,0.2035,0.9767,0.9971],[-99.45,91.95,0.2037,0.9766,0.99709],[-98.74,91.9,0.204,0.9766,0.99709],[-98.02,91.84,0.2043,0.9765,0.99708],[-97.31,91.77,0.2046,0.9764,0.99707],[-96.61,91.69,0.205,0.9764,0.99706],[-95.9,91.6,0.2054,0.9763,0.99704],[-95.19,91.5,0.2059,0.9762,0.99703],[-94.49,91.39,0.2064,0.976,0.99702],[-93.78,91.27,0.2069,0.9759,0.997],[-93.08,91.14,0.2076,0.9758,0.99698],[-92.38,91.0,0.2082,0.9756,0.99696],[-91.68,90.85,0.2089,0.9755,0.99694],[-90.99,90.7,0.2097,0.9753,0.99692],[-90.29,90.53,0.2105,0.9751,0.9969],[-89.6,90.35,0.2114,0.9749,0.99687],[-88.91,90.17,0.2123,0.9747,0.99684],[-88.22,89.98,0.2132,0.9744,0.99682],[-87.54,89.77,0.2142,0.9742,0.99679],[-86.86,89.56,0.2153,0.9739,0.99675],[-86.18,89.34,0.2164,0.9737,0.99672],[-85.5,89.11,0.2176,0.9734,0.99668],[-84.83,88.87,0.2189,0.9731,0.99665],[-84.16,88.62,0.2202,0.9728,0.99661],[-83.5,88.36,0.2215,0.9725,0.99656],[-82.83,88.1,0.2229,0.9721,0.99652],[-82.18,87.82,0.2244,0.9717,0.99647],[-81.52,87.54,0.226,0.9714,0.99643],[-80.87,87.24,0.2276,0.971,0.99638],[-80.22,86.94,0.2292,0.9705,0.99632],[-79.58,86.63,0.231,0.9701,0.99627],[-78.94,86.31,0.2328,0.9696,0.99621],[-78.31,85.99,0.2347,0.9691,0.99615],[-77.68,85.65,0.2366,0.9686,0.99608],[-77.05,85.3,0.2387,0.9681,0.99601],[-76.43,84.95,0.2408,0.9675,0.99594],[-75.5,84.41,0.2441,0.9667,0.99583],[-74.56,83.87,0.2475,0.9657,0.99572],[-73.62,83.33,0.2509,0.9648,0.9956],[-72.68,82.79,0.2545,0.9638,0.99547],[-71.75,82.25,0.2581,0.9628,0.99534],[-70.81,81.7,0.2618,0.9618,0.99521],[-69.87,81.16,0.2656,0.9607,0.99507],[-68.93,80.62,0.2695,0.9595,0.99493],[-68.0,80.08,0.2734,0.9584,0.99478],[-67.06,79.54,0.2775,0.9572,0.99462],[-66.12,79.0,0.2817,0.9559,0.99446],[-65.18,78.46,0.2859,0.9546,0.99429],[-64.25,77.92,0.2903,0.9532,0.99411],[-63.31,77.37,0.2948,0.9518,0.99393],[-62.37,76.83,0.2994,0.9503,0.99374],[-61.43,76.29,0.3041,0.9488,0.99354],[-60.5,75.75,0.309,0.9472,0.99334],[-59.56,75.21,0.3139,0.9455,0.99312],[-58.62,74.67,0.3191,0.9438,0.9929],[-57.68,74.13,0.3243,0.942,0.99267],[-56.74,73.59,0.3297,0.9401,0.99242],[-55.81,73.04,0.3353,0.9381,0.99216],[-54.87,72.5,0.341,0.9361,0.9919],[-53.93,71.96,0.3469,0.9339,0.99162],[-52.99,71.42,0.353,0.9317,0.99132],[-52.06,70.88,0.3592,0.9294,0.99102],[-51.12,70.34,0.3657,0.9269,0.99069],[-50.18,69.8,0.3724,0.9243,0.99035],[-49.24,69.25,0.3792,0.9216,0.99],[-48.31,68.71,0.3863,0.9188,0.98962],[-47.37,68.17,0.3937,0.9158,0.98923],[-46.43,67.63,0.4013,0.9127,0.98881],[-45.49,67.09,0.4092,0.9094,0.98837],[-44.56,66.55,0.4174,0.906,0.98791],[-43.62,66.01,0.4258,0.9023,0.98742],[-42.68,65.47,0.4346,0.8985,0.9869],[-41.74,64.92,0.4438,0.8944,0.98635],[-40.81,64.38,0.4533,0.8902,0.98577],[-39.87,63.84,0.4633,0.8856,0.98515],[-38.94,63.31,0.4734,0.8809,0.9845],[-38.0,62.8,0.4838,0.876,0.98382],[-37.06,62.29,0.4943,0.871,0.98313],[-36.11,61.8,0.505,0.8658,0.9824],[-35.15,61.32,0.5159,0.8604,0.98164],[-34.18,60.86,0.5271,0.8548,0.98086],[-33.21,60.41,0.5384,0.8491,0.98004],[-32.24,59.97,0.5499,0.8431,0.9792],[-31.25,59.54,0.5616,0.837,0.97832],[-30.27,59.13,0.5735,0.8307,0.97741],[-29.27,58.73,0.5857,0.8243,0.97647],[-28.28,58.34,0.598,0.8176,0.97549],[-27.27,57.97,0.6105,0.8107,0.97448],[-26.26,57.61,0.6232,0.8037,0.97344],[-25.25,57.26,0.6361,0.7965,0.97236],[-24.23,56.93,0.6492,0.7891,0.97124],[-23.21,56.61,0.6625,0.7815,0.97008],[-22.18,56.31,0.676,0.7737,0.96889],[-21.15,56.02,0.6897,0.7658,0.96766],[-20.12,55.74,0.7036,0.7577,0.96639],[-19.08,55.48,0.7177,0.7494,0.96508],[-18.04,55.23,0.7319,0.7409,0.96373],[-17.0,54.99,0.7464,0.7323,0.96234],[-15.95,54.77,0.761,0.7235,0.96091],[-14.9,54.56,0.7758,0.7145,0.95943],[-13.85,54.37,0.7908,0.7054,0.95792],[-12.79,54.19,0.8059,0.6962,0.95636],[-11.73,54.03,0.8212,0.6868,0.95476],[-10.67,53.88,0.8367,0.6772,0.95312],[-9.61,53.74,0.8524,0.6676,0.95143],[-8.55,53.62,0.8682,0.6578,0.94971],[-7.48,53.51,0.8842,0.6479,0.94794],[-6.42,53.42,0.9003,0.6379,0.94612],[-5.35,53.34,0.9166,0.6278,0.94427],[-4.28,53.27,0.933,0.6177,0.94237],[-3.21,53.22,0.9495,0.6074,0.94043],[-2.14,53.19,0.9662,0.5971,0.93845],[-1.07,53.17,0.983,0.5867,0.93642],[0.0,53.16,1.0,0.5763,0.93436],[0.37,53.16,1.0117,0.5691,0.93292],[0.74,53.17,1.0234,0.562,0.93146],[1.11,53.19,1.0352,0.5548,0.92998],[1.48,53.21,1.047,0.5476,0.92849],[1.85,53.24,1.0589,0.5404,0.92698],[2.22,53.28,1.0709,0.5332,0.92544],[2.58,53.32,1.0828,0.526,0.9239],[2.95,53.37,1.0948,0.5188,0.92233],[3.32,53.43,1.1069,0.5116,0.92075],[3.68,53.5,1.119,0.5044,0.91915],[4.04,53.57,1.1311,0.4973,0.91753],[4.4,53.64,1.1433,0.4901,0.9159],[4.77,53.73,1.1554,0.483,0.91425],[5.12,53.82,1.1676,0.4759,0.91259],[5.48,53.91,1.1799,0.4689,0.91091],[5.84,54.02,1.1921,0.4619,0.90922],[6.19,54.13,1.2044,0.4549,0.90752],[6.54,54.24,1.2167,0.448,0.9058],[6.89,54.36,1.229,0.4411,0.90407],[7.24,54.49,1.2413,0.4342,0.90233],[7.58,54.63,1.2536,0.4274,0.90057],[7.92,54.77,1.2659,0.4206,0.89881],[8.26,54.92,1.2782,0.4139,0.89703],[8.6,55.07,1.2906,0.4073,0.89524],[8.93,55.23,1.3029,0.4007,0.89345],[9.26,55.4,1.3152,0.3942,0.89164],[9.59,55.57,1.3275,0.3877,0.88983],[9.92,55.75,1.3398,0.3813,0.88801],[10.24,55.93,1.3521,0.375,0.88618],[11.91,56.9,1.4115,0.3453,0.87722],[13.58,57.87,1.4635,0.3205,0.8692],[15.26,58.83,1.5105,0.2992,0.86185],[16.94,59.8,1.5535,0.2805,0.85503],[18.63,60.76,1.5934,0.2639,0.84863],[20.32,61.71,1.6307,0.249,0.84259],[22.02,62.67,1.6658,0.2356,0.83685],[23.72,63.62,1.6991,0.2234,0.83138],[25.43,64.57,1.7307,0.2122,0.82615],[27.14,65.52,1.7609,0.202,0.82113],[28.86,66.46,1.7897,0.1925,0.8163],[30.59,67.41,1.8174,0.1838,0.81165],[32.32,68.35,1.8441,0.1757,0.80716],[34.05,69.29,1.8697,0.1682,0.80282],[35.79,70.22,1.8945,0.1612,0.79862],[37.53,71.15,1.9185,0.1546,0.79455],[39.28,72.08,1.9417,0.1485,0.79059],[41.04,73.01,1.9642,0.1427,0.78675],[42.8,73.93,1.986,0.1373,0.78302],[44.56,74.86,2.0072,0.1322,0.77939],[46.33,75.78,2.0279,0.1274,0.77585],[48.11,76.69,2.048,0.1229,0.7724],[49.89,77.61,2.0675,0.1186,0.76904],[51.68,78.52,2.0866,0.1146,0.76576],[53.47,79.43,2.1052,0.1108,0.76256],[55.27,80.34,2.1234,0.1071,0.75943],[57.07,81.24,2.1412,0.1037,0.75637],[58.87,82.14,2.1585,0.1004,0.75339],[60.69,83.04,2.1755,0.09729,0.75046],[62.5,83.94,2.1921,0.09432,0.7476],[64.32,84.83,2.2084,0.09149,0.7448],[66.15,85.73,2.2244,0.08879,0.74206],[67.98,86.61,2.24,0.08621,0.73937],[69.82,87.5,2.2553,0.08375,0.73674],[71.66,88.39,2.2703,0.0814,0.73415],[73.51,89.27,2.285,0.07915,0.73162],[75.37,90.15,2.2995,0.07699,0.72914],[77.22,91.02,2.3137,0.07493,0.7267],[79.09,91.9,2.3276,0.07295,0.72431],[80.96,92.77,2.3413,0.07105,0.72196],[82.83,93.64,2.3548,0.06923,0.71965],[84.71,94.5,2.368,0.06748,0.71739],[86.59,95.37,2.381,0.0658,0.71516],[88.48,96.23,2.3938,0.06418,0.71297],[90.38,97.09,2.4064,0.06263,0.71082],[92.28,97.94,2.4188,0.06113,0.70871],[94.18,98.8,2.4309,0.05969,0.70663],[96.09,99.65,2.4429,0.0583,0.70458],[98.01,100.5,2.4548,0.05696,0.70257],[99.93,101.34,2.4664,0.05567,0.70059],[101.85,102.18,2.4779,0.05443,0.69864],[103.78,103.03,2.4891,0.05323,0.69673],[105.72,103.86,2.5003,0.05207,0.69484],[107.66,104.7,2.5112,0.05095,0.69298],[109.61,105.53,2.522,0.04987,0.69115],[111.56,106.36,2.5327,0.04882,0.68935],[113.51,107.19,2.5432,0.04781,0.68757],[115.47,108.02,2.5536,0.04683,0.68582],[117.44,108.84,2.5638,0.04588,0.68409],[119.41,109.66,2.5739,0.04497,0.68239],[121.39,110.48,2.5838,0.04408,0.68072],[123.37,111.29,2.5936,0.04322,0.67907],[125.36,112.11,2.6033,0.04238,0.67744],[127.35,112.92,2.6129,0.04157,0.67583],[129.35,113.73,2.6224,0.04079,0.67425],[131.35,114.53,2.6317,0.04003,0.67269],[133.36,115.33,2.6409,0.03929,0.67115],[135.37,116.13,2.65,0.03857,0.66963],[137.39,116.93,2.659,0.03788,0.66813],[139.42,117.73,2.6679,0.0372,0.66665],[141.45,118.52,2.6766,0.03655,0.66519],[143.48,119.31,2.6853,0.03591,0.66375],[145.52,120.1,2.6939,0.03529,0.66233],[147.56,120.88,2.7023,0.03469,0.66092],[149.61,121.66,2.7107,0.0341,0.65954],[151.67,122.44,2.7189,0.03353,0.65817],[153.73,123.22,2.7271,0.03298,0.65682],[155.79,124.0,2.7352,0.03244,0.65548],[157.86,124.77,2.7432,0.03191,0.65416],[159.94,125.54,2.7511,0.0314,0.65286],[162.02,126.31,2.7589,0.0309,0.65158],[164.1,127.07,2.7666,0.03041,0.6503],[166.19,127.83,2.7742,0.02994,0.64905],[168.29,128.59,2.7818,0.02948,0.64781],[170.39,129.35,2.7893,0.02903,0.64658],[172.5,130.1,2.7967,0.02859,0.64537],[174.61,130.85,2.804,0.02816,0.64418],[176.72,131.6,2.8112,0.02775,0.64299],[178.84,132.35,2.8184,0.02734,0.64182],[180.97,133.09,2.8255,0.02694,0.64067],[183.1,133.84,2.8325,0.02656,0.63953],[185.24,134.58,2.8394,0.02618,0.6384],[187.38,135.31,2.8463,0.02581,0.63728],[189.53,136.05,2.8531,0.02545,0.63618],[191.68,136.78,2.8598,0.0251,0.63508],[193.84,137.51,2.8665,0.02475,0.63401],[196.0,138.23,2.8731,0.02441,0.63294],[198.17,138.96,2.8796,0.02409,0.63188],[200.35,139.68,2.8861,0.02377,0.63084],[202.52,140.4,2.8925,0.02345,0.6298],[204.71,141.11,2.8988,0.02314,0.62878],[206.9,141.83,2.9051,0.02284,0.62777],[209.09,142.54,2.9114,0.02255,0.62677],[211.29,143.25,2.9175,0.02226,0.62578],[213.49,143.95,2.9236,0.02198,0.6248],[215.7,144.66,2.9297,0.02171,0.62384],[217.92,145.36,2.9356,0.02144,0.62288],[220.14,146.06,2.9416,0.02117,0.62193],[222.36,146.75,2.9474,0.02092,0.62099],[224.59,147.45,2.9533,0.02066,0.62006],[226.83,148.14,2.959,0.02042,0.61914],[229.07,148.83,2.9647,0.02017,0.61823],[231.31,149.51,2.9704,0.01994,0.61733],[233.56,150.19,2.976,0.0197,0.61644],[235.82,150.87,2.9815,0.01948,0.61556],[238.08,151.55,2.987,0.01925,0.61469],[240.35,152.23,2.9925,0.01903,0.61382],[242.62,152.9,2.9979,0.01882,0.61297],[244.9,153.57,3.0033,0.01861,0.61212],[247.18,154.24,3.0086,0.0184,0.61128],[249.46,154.91,3.0138,0.0182,0.61045],[251.76,155.57,3.0191,0.018,0.60963],[254.05,156.23,3.0242,0.01781,0.60881],[256.36,156.89,3.0293,0.01762,0.60801],[258.66,157.54,3.0344,0.01743,0.60721],[260.98,158.19,3.0394,0.01725,0.60642],[263.29,158.84,3.0444,0.01707,0.60563],[265.62,159.49,3.0494,0.01689,0.60486],[267.95,160.14,3.0543,0.01672,0.60409],[270.28,160.78,3.0591,0.01655,0.60333],[272.62,161.42,3.064,0.01638,0.60257],[274.96,162.06,3.0687,0.01622,0.60183],[277.31,162.69,3.0735,0.01606,0.60109],[279.66,163.32,3.0782,0.0159,0.60036],[282.02,163.95,3.0828,0.01574,0.59963],[284.39,164.58,3.0875,0.01559,0.59891],[286.76,165.21,3.092,0.01544,0.5982],[289.13,165.83,3.0966,0.01529,0.5975],[291.51,166.45,3.1011,0.01515,0.5968],[293.9,167.07,3.1055,0.01501,0.59611],[296.29,167.68,3.1099,0.01487,0.59542],[298.68,168.29,3.1143,0.01473,0.59474],[301.08,168.9,3.1187,0.0146,0.59407],[303.49,169.51,3.123,0.01446,0.5934],[305.9,170.11,3.1273,0.01433,0.59274],[308.31,170.71,3.1315,0.01421,0.59208],[310.74,171.31,3.1357,0.01408,0.59144],[313.16,171.91,3.1399,0.01396,0.59079],[315.59,172.5,3.144,0.01383,0.59016],[318.03,173.1,3.1481,0.01371,0.58952],[320.47,173.69,3.1522,0.0136,0.5889],[322.92,174.27,3.1563,0.01348,0.58828],[325.37,174.86,3.1603,0.01337,0.58766],[327.83,175.44,3.1642,0.01325,0.58705],[330.29,176.02,3.1682,0.01314,0.58645],[332.76,176.59,3.1721,0.01304,0.58585],[335.23,177.17,3.176,0.01293,0.58526],[337.71,177.74,3.1798,0.01282,0.58467],[340.19,178.31,3.1836,0.01272,0.58409],[342.68,178.87,3.1874,0.01262,0.58351],[345.17,179.44,3.1911,0.01252,0.58294],[347.67,180.0,3.1949,0.01242,0.58238],[350.18,180.56,3.1986,0.01232,0.58181],[352.69,181.11,3.2022,0.01223,0.58126],[355.2,181.67,3.2059,0.01213,0.5807],[357.72,182.22,3.2095,0.01204,0.58016],[360.24,182.77,3.213,0.01195,0.57961],[362.77,183.31,3.2166,0.01186,0.57908],[365.31,183.86,3.2201,0.01177,0.57854],[367.85,184.4,3.2236,0.01169,0.57802],[370.39,184.93,3.2271,0.0116,0.57749],[372.94,185.47,3.2305,0.01152,0.57697],[375.5,186.0,3.2339,0.01143,0.57646],[378.06,186.53,3.2373,0.01135,0.57595],[380.62,187.06,3.2406,0.01127,0.57544],[383.19,187.59,3.2439,0.01119,0.57494],[385.77,188.11,3.2473,0.01111,0.57445],[388.35,188.63,3.2505,0.01104,0.57395],[390.94,189.15,3.2538,0.01096,0.57346],[393.53,189.66,3.257,0.01089,0.57298],[396.13,190.18,3.2602,0.01081,0.5725],[398.73,190.69,3.2633,0.01074,0.57203],[401.34,191.2,3.2665,0.01067,0.57155],[403.95,191.7,3.2696,0.0106,0.57109],[406.57,192.2,3.2727,0.01053,0.57062],[409.19,192.7,3.2758,0.01046,0.57016],[411.82,193.2,3.2788,0.01039,0.56971],[414.45,193.7,3.2818,0.01032,0.56926],[417.09,194.19,3.2848,0.01026,0.56881],[419.73,194.68,3.2878,0.01019,0.56836],[422.38,195.17,3.2908,0.01013,0.56792],[425.03,195.65,3.2937,0.01007,0.56749],[427.69,196.13,3.2966,0.01,0.56706],[430.35,196.61,3.2995,0.009943,0.56663],[433.02,197.09,3.3023,0.009883,0.5662],[435.7,197.57,3.3051,0.009823,0.56578],[438.38,198.04,3.308,0.009765,0.56536],[441.06,198.51,3.3108,0.009707,0.56495],[443.75,198.97,3.3135,0.00965,0.56454]];
+const G=1.1405,RG=402.07,T0=3467.9;            // gas model of the design point (CEA throat values)
+const P=D.map(([x,r,M,p,t])=>({x,r,M,p,t,u:M*Math.sqrt(G*RG*T0*t)}));
+const X=P.map(q=>q.x),X0=X[0],XE=X[X.length-1],E=P[P.length-1],R0=P[0].r;
+const K=0.4;          // drawing mm per second for each m/s: 2,500x slow motion
+const TAIL=0.07;      // streak length in seconds of animation
+let TCH=0,TNZ=0;      // transit times (animation seconds): injector to throat, throat to exit
+for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],dt=(b.x-a.x)/(K*(a.u+b.u)/2);if(b.x<=0)TCH+=dt;else TNZ+=dt}
+const cv=document.getElementById('flow'),ctx=cv.getContext('2d'),read=document.getElementById('read');
+let W=0,H=0,s=1,ox=0,cy=0,XEND=XE+200,TCYC=10,bg=null,wall=null,parts=[],hx=null,run=false,last=0,dpr=1;
+let introT0=null,introDone=!motion(),released=!motion(),demoT0=0,lastHover=-1e9,seeded=false;
+const T_DRAW=1.5,T_FIRE=1.25,T_DONE=2.6;   // launch sequence: walls draw, ignition, steady flow
+if(still.matches)read.textContent=read.textContent.replace(/Particles move .*? times\./,'Streamlines from its quasi-1D solution, coloured by Mach number.');
+if(!fine.matches)read.textContent=read.textContent.replace('Point at the engine','Tap the engine');
+const intro=read.textContent;
+
+function at(x){
+ if(x<=X0)return P[0];if(x>=XE)return E;
+ let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(X[m]<=x)lo=m;else hi=m}
+ const a=P[lo],b=P[hi],f=(x-a.x)/(b.x-a.x),L=(k)=>a[k]+(b[k]-a[k])*f;
+ return{x,r:L('r'),M:L('M'),p:L('p'),t:L('t'),u:L('u')};
+}
+const px=x=>ox+(x-X0)*s;
+function step(dt){
+ for(const q of parts){
+  if(q.d>0){q.d-=dt;continue}
+  q.x+=(q.x<XE?at(q.x).u:E.u)*K*dt;
+  if(q.x>XEND){q.x=X0;q.f=0.02+Math.random()*0.94;q.g=-q.g}   // re-enter at once on a new streamline, so the flux stays even
+ }
+}
+function seed(first){
+ const n=Math.round(Math.min(460,Math.max(170,W*0.32)));
+ parts=Array.from({length:n},()=>({x:X0,f:0.02+Math.random()*0.94,g:Math.random()<0.5?-1:1,d:Math.random()*TCYC}));
+ // first load: hold the flow front at the throat for the ignition; later: run to steady state
+ const T=first?TCH*0.97:TCYC;
+ for(let t=0;t<T;t+=1/30)step(1/30);
+}
+function layout(){
+ const rect=cv.getBoundingClientRect(),wrap=document.querySelector('.intro').getBoundingClientRect();
+ W=Math.round(rect.width);if(!W)return;
+ const left=Math.max(16,wrap.left-rect.left),padT=36,padB=34,len=XE-X0;
+ const fs=W<560?13:14;
+ const sW=(W-left-24)/(len*1.18),hMax=Math.min(470,Math.max(220,innerHeight*0.56));
+ s=Math.min(sW,(hMax-padT-padB)/(2*E.r));
+ H=Math.round(2*E.r*s+padT+padB);ox=left;cy=padT+E.r*s;XEND=X0+(W-ox)/s+40;
+ TCYC=TCH+TNZ+(XEND-XE)/(K*E.u);
+ dpr=Math.min(2,devicePixelRatio||1);
+ cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;
+ bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;
+ const b=bg.getContext('2d');b.scale(dpr,dpr);
+ b.strokeStyle='rgba(255,255,255,.14)';b.setLineDash([6,6]);b.lineWidth=1;
+ b.beginPath();b.moveTo(px(X0)-8,cy);b.lineTo(W,cy);b.stroke();b.setLineDash([]);
+ const gr=b.createLinearGradient(px(X0),0,px(XE),0);
+ for(let i=0;i<P.length;i+=12)gr.addColorStop((P[i].x-X0)/len,`rgb(${rgb(P[i].M)})`);
+ gr.addColorStop(1,`rgb(${rgb(E.M)})`);
+ b.strokeStyle=gr;b.globalAlpha=still.matches?0.85:0.22;b.lineWidth=1.5;
+ for(const f of [0.3,0.55,0.78,0.95])for(const g of[-1,1]){b.beginPath();P.forEach((q,i)=>{const y=cy+g*Math.sqrt(f)*q.r*s;i?b.lineTo(px(q.x),y):b.moveTo(px(q.x),y)});b.stroke()}
+ b.globalAlpha=1;
+ b.strokeStyle='#fff';b.lineWidth=W<560?2:2.6;b.lineJoin='round';b.lineCap='round';
+ b.beginPath();
+ for(let i=P.length-1;i>=0;i--){const q=P[i];i===P.length-1?b.moveTo(px(q.x),cy-q.r*s):b.lineTo(px(q.x),cy-q.r*s)}
+ for(const q of P)b.lineTo(px(q.x),cy+q.r*s);
+ b.stroke();
+ wall=new Path2D();P.forEach((q,i)=>i?wall.lineTo(px(q.x),cy-q.r*s):wall.moveTo(px(q.x),cy-q.r*s));
+ for(let i=P.length-1;i>=0;i--)wall.lineTo(px(P[i].x),cy+P[i].r*s);wall.closePath();
+ b.fillStyle='#bfcadd';b.font=`500 ${fs}px Barlow, system-ui, sans-serif`;
+ b.textAlign='left';b.fillText('Chamber Ø 184 mm',px(X0),cy-R0*s-12);
+ b.textAlign='right';b.fillText('Exit Ø 398 mm, Mach 3.31',px(XE),cy-E.r*s-12);
+ const ty=cy+E.r*s+26,tx=px(0);
+ b.textAlign='center';b.fillText('Throat Ø 106 mm, Mach 1',tx,ty);
+ b.strokeStyle='rgba(191,202,221,.6)';b.lineWidth=1;b.beginPath();b.moveTo(tx,cy+at(0).r*s+6);b.lineTo(tx,ty-fs-2);b.stroke();
+ if(!seeded){seed(!introDone);seeded=true}   // positions are in mm, so a resize keeps them
+ draw();
+}
+function tag(X,q){
+ const t1=`Mach ${q.M.toFixed(2)}`,t2=`${n0.format(q.u)} m/s`;
+ ctx.font='600 15px "Barlow Semi Condensed", Barlow, sans-serif';const w1=ctx.measureText(t1).width;
+ ctx.font='500 13px Barlow, sans-serif';const w2=ctx.measureText(t2).width;
+ const tw=Math.max(w1,w2)+22,th=44;let tx=X+14;if(tx+tw>W-8)tx=X-14-tw;const ty=cy-th/2;
+ ctx.fillStyle='rgba(8,16,38,.92)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(tx,ty,tw,th,8);else ctx.rect(tx,ty,tw,th);ctx.fill();
+ ctx.strokeStyle=`rgba(${rgb(q.M)},.95)`;ctx.lineWidth=1.2;ctx.stroke();
+ ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='600 15px "Barlow Semi Condensed", Barlow, sans-serif';ctx.fillText(t1,tx+11,ty+19);
+ ctx.fillStyle='#bfcadd';ctx.font='500 13px Barlow, sans-serif';ctx.fillText(t2,tx+11,ty+35);
+}
+function probe(x,ghost){
+ const q=at(x),X=px(x),r=q.r*s;
+ ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(X,cy-r);ctx.lineTo(X,cy+r);ctx.stroke();
+ ctx.fillStyle='#fff';for(const y of[cy-r,cy+r]){ctx.beginPath();ctx.arc(X,y,3,0,6.283);ctx.fill()}
+ tag(X,q);
+ if(ghost&&fine.matches){ // a cursor that drives the probe by itself
+  const ax=X+2,ay=cy+12;ctx.beginPath();
+  [[0,0],[0,17],[4.5,13],[7.6,20],[10.2,18.9],[7.1,12],[12.5,12]].forEach(([a,c],i)=>i?ctx.lineTo(ax+a,ay+c):ctx.moveTo(ax+a,ay+c));
+  ctx.closePath();ctx.fillStyle='#fff';ctx.strokeStyle='#0b1630';ctx.lineWidth=1.2;ctx.fill();ctx.stroke();
+ }else if(ghost){ // on touch screens, a fingertip
+  ctx.beginPath();ctx.arc(X,cy+34,10,0,6.283);ctx.fillStyle='rgba(255,255,255,.25)';ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.5;ctx.stroke();
+ }
+}
+function draw(now=performance.now()/1000){
+ const el=introT0===null?0:now-introT0;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ let clip=W;
+ if(!introDone){ // the walls draw from the injector face to the exit, then the plume region opens
+  const k=Math.min(1,el/T_DRAW),e=k<0.5?4*k*k*k:1-(2-2*k)**3/2,a=px(X0)-12,b=px(XE)+16;
+  if(k<1)clip=a+(b-a)*e;
+  if(el>T_DONE){introDone=true;lastHover=Math.max(lastHover,now-2.4)}   // the ghost probe starts about a second later
+ }
+ ctx.save();ctx.beginPath();ctx.rect(0,0,clip,H);ctx.clip();
+ if(bg)ctx.drawImage(bg,0,0,W,H);
+ const ig=el-T_FIRE;
+ if(ig>0&&ig<1.6&&wall&&!still.matches){ // ignition: the chamber lights up as the flow starts
+  const a=Math.min(1,ig/0.08)*Math.exp(-ig/0.45),c0=px(X0),c1=px(0),gx=c0+(c1-c0)*0.4;
+  const g=ctx.createRadialGradient(gx,cy,0,gx,cy,(c1-c0)*0.95);
+  g.addColorStop(0,`rgba(255,181,71,${(0.42*a).toFixed(3)})`);g.addColorStop(0.6,`rgba(244,114,48,${(0.16*a).toFixed(3)})`);g.addColorStop(1,'rgba(244,114,48,0)');
+  ctx.save();ctx.clip(wall);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();
+ }
+ if(!still.matches){
+  ctx.lineCap='round';ctx.lineWidth=W<560?1.4:1.8;
+  for(const q of parts){
+   if(q.d>0)continue;
+   const inside=q.x<XE,u=inside?at(q.x).u:E.u,L=released?u*K*TAIL:0.6;
+   const a=inside?0.95:0.95*Math.exp(-(q.x-XE)/160);
+   if(a<0.03)continue;
+   const rt=Math.sqrt(q.f);
+   ctx.strokeStyle=`rgba(${rgb(inside?at(q.x).M:E.M)},${a.toFixed(3)})`;ctx.beginPath();
+   for(let k=0;k<3;k++){const x=Math.max(X0,q.x-L*(1-k/2)),r=x<XE?at(x).r:E.r,y=cy+q.g*rt*r*s;k?ctx.lineTo(px(x),y):ctx.moveTo(px(x),y)}
+   ctx.stroke();
+  }
+ }
+ ctx.restore();
+ if(!introDone){ // glowing pen tips while the walls draw
+  const xm=X0+(clip-ox)/s;
+  if(xm>X0&&xm<XE){const r=at(xm).r*s;for(const y of[cy-r,cy+r]){ctx.fillStyle='rgba(255,181,71,.25)';ctx.beginPath();ctx.arc(clip,y,9,0,6.283);ctx.fill();ctx.fillStyle='#ffd08a';ctx.beginPath();ctx.arc(clip,y,3.2,0,6.283);ctx.fill()}}
+ }
+ if(hx!==null){probe(hx,false);demoT0=0}
+ else if(motion()&&introDone&&now-lastHover>3.5){
+  if(!demoT0)demoT0=now;
+  const u=0.5-0.5*Math.cos(2*Math.PI*(now-demoT0)/11);
+  ctx.globalAlpha=Math.min(1,(now-demoT0)/0.6);
+  probe(X0+50+(XE-15-X0-50)*u,true);
+  ctx.globalAlpha=1;
+ }else demoT0=0;
+}
+function frame(t){
+ const now=t/1000;if(introT0===null)introT0=now;
+ const el=now-introT0,dt=last?Math.min(0.05,(t-last)/1000):0;last=t;
+ if(!released&&el>T_FIRE)released=true;
+ if(released)step(dt);
+ draw(now);
+ if(run)requestAnimationFrame(frame);
+}
+function go(on){
+ if(still.matches)on=false;
+ if(on&&!run){run=true;last=0;requestAnimationFrame(frame)}
+ if(!on)run=false;
+}
+function point(e){
+ const r=cv.getBoundingClientRect(),x=X0+(e.clientX-r.left-ox)/s;
+ lastHover=performance.now()/1000;
+ if(x<X0||x>XE){hx=null;read.textContent=x>XE?'Past the nozzle exit. The flow solution covers the inside of the engine.':intro}
+ else{
+  hx=x;const q=at(x),d=Math.round(Math.abs(x));
+  const where=d<3?'At the throat':`${d} mm ${x<0?'before':'after'} the throat`;
+  read.innerHTML=`${where}: <b>Mach ${q.M.toFixed(2)}</b>, <b>${n0.format(q.u)} m/s</b>, pressure <b>${(q.p*100).toFixed(q.p<0.1?1:0)} %</b> of the chamber's, <b>${n0.format(q.t*T0)} K</b>.`;
+ }
+ if(!run)draw();
+}
+cv.addEventListener('pointermove',point);
+cv.addEventListener('pointerdown',point);
+cv.addEventListener('pointerleave',()=>{hx=null;lastHover=performance.now()/1000;read.textContent=intro;if(!run)draw()});
+// layout() changes the hero's height, so it runs in the next frame rather than inside the observer callback
+let lw=0;const ro=new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(w!==lw){lw=w;requestAnimationFrame(layout)}});ro.observe(document.querySelector('.intro'));
+const seen=new IntersectionObserver(es=>go(es[0].isIntersecting));seen.observe(cv);
+document.fonts?.ready.then(()=>{if(lw)layout()});
+
+/* ---------- reveals, counters ---------- */
+function split(h){
+ const nodes=[...h.childNodes];h.textContent='';let i=0;
+ const unit=c=>{const w=document.createElement('span'),sp=document.createElement('span');w.className='w';sp.style.setProperty('--i',i++);sp.append(c);w.append(sp);h.append(w)};
+ for(const n of nodes){if(n.nodeType===3)n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))h.append(' ');else unit(t)});else unit(n)}
+}
+function count(el){
+ for(const b of el.querySelectorAll('b')){
+  const t=b.firstChild;if(!t||t.nodeType!==3)continue;
+  const m=t.textContent.match(/^(\D*)([\d.]+)$/);if(!m)continue;
+  const pre=m[1],end=parseFloat(m[2]),dec=(m[2].split('.')[1]||'').length,t0=performance.now();
+  const f=now=>{const k=Math.min(1,Math.max(0,(now-t0)/1500)),e=1-(1-k)**4;t.textContent=pre+(end*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+ }
+}
+const rvs=document.querySelectorAll('[data-rv]');
+if(motion()&&'IntersectionObserver' in window){
+ document.querySelectorAll('[data-rv=split]').forEach(split);
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.matches('.figs'))count(e.target)}},{threshold:0.18,rootMargin:'0px 0px -6% 0px'});
+ rvs.forEach(e=>io.observe(e));
+}else rvs.forEach(e=>e.classList.add('in'));
+
+/* ---------- sticky bar, with a scroll gauge in the Mach colours ---------- */
+const bar=document.querySelector('.top');
+const onScroll=()=>{bar.classList.toggle('stuck',scrollY>8);const span=root.scrollHeight-innerHeight;bar.style.setProperty('--p',span>0?Math.min(1,scrollY/span).toFixed(4):0)};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* ---------- a faint structured mesh behind the hero; with a mouse it bends and lights up around the cursor ---------- */
+const hero=document.querySelector('.hero'),mesh=document.getElementById('mesh'),m=mesh.getContext('2d');
+let mw=0,mh=0,md=1,cxp=-1e4,cyp=-1e4,amp=0,tgt=0,mraf=0;
+const Dp=(x,y)=>{const dx=x-cxp,dy=y-cyp,f=amp*Math.exp(-(dx*dx+dy*dy)/45000)*0.38;return[x+dx*f,y+dy*f]};
+const mdraw=()=>{
+ m.setTransform(md,0,0,md,0,0);m.clearRect(0,0,mw,mh);m.lineWidth=1;const g=46;
+ m.beginPath();
+ for(let y=g/2;y<mh;y+=g)for(let x=0;x<=mw+g/2;x+=g/2){const[a,c]=Dp(x,y);x?m.lineTo(a,c):m.moveTo(a,c)}
+ for(let x=g/2;x<mw;x+=g)for(let y=0;y<=mh+g/2;y+=g/2){const[a,c]=Dp(x,y);y?m.lineTo(a,c):m.moveTo(a,c)}
+ m.strokeStyle='rgba(130,160,210,.085)';m.stroke();
+ if(amp>0.01){
+  const gl=m.createRadialGradient(cxp,cyp,0,cxp,cyp,240);gl.addColorStop(0,`rgba(63,169,245,${(0.5*amp).toFixed(3)})`);gl.addColorStop(1,'rgba(63,169,245,0)');m.strokeStyle=gl;m.stroke();
+  const gf=m.createRadialGradient(cxp,cyp,0,cxp,cyp,240);gf.addColorStop(0,`rgba(63,169,245,${(0.07*amp).toFixed(3)})`);gf.addColorStop(1,'rgba(63,169,245,0)');m.fillStyle=gf;m.fillRect(cxp-240,cyp-240,480,480);
+ }
+};
+const mtick=()=>{amp+=(tgt-amp)*0.12;mdraw();if(Math.abs(tgt-amp)>0.005)mraf=requestAnimationFrame(mtick);else{amp=tgt;mdraw();mraf=0}};
+const msize=()=>{const r=hero.getBoundingClientRect();mw=r.width;mh=r.height;md=Math.min(2,devicePixelRatio||1);mesh.width=Math.round(mw*md);mesh.height=Math.round(mh*md);mdraw()};
+new ResizeObserver(msize).observe(hero);
+
+/* ---------- mouse-only effects: cursor with exhaust trail, CFD mesh, tilt, magnetic buttons ---------- */
+if(motion()&&fine.matches){
+ root.classList.add('cc');
+ const dot=document.createElement('div'),ring=document.createElement('div'),tc=document.createElement('canvas');
+ dot.className='cdot';ring.className='cring';tc.id='trail';
+ for(const e of[tc,ring,dot]){e.setAttribute('aria-hidden','true');document.body.append(e)}
+ const tx=tc.getContext('2d');let vw=0,vh=0,td=1;
+ const size=()=>{vw=innerWidth;vh=innerHeight;td=Math.min(2,devicePixelRatio||1);tc.width=vw*td;tc.height=vh*td;tc.style.width=vw+'px';tc.style.height=vh+'px'};
+ size();addEventListener('resize',size);
+ let mx=-99,my=-99,rx=-99,ry=-99,pmx=null,pmy=null,pt=0,sp=0,trail=[],loop=false,lt=0;
+ const tick=t=>{
+  const dt=lt?Math.min(0.05,(t-lt)/1000):0;lt=t;
+  rx+=(mx-rx)*Math.min(1,dt*14);ry+=(my-ry)*Math.min(1,dt*14);
+  ring.style.transform=`translate(${rx}px,${ry}px)`;
+  tx.setTransform(td,0,0,td,0,0);tx.clearRect(0,0,vw,vh);
+  trail=trail.filter(p=>(p.l+=dt)<p.L);
+  tx.globalCompositeOperation='lighter';
+  for(const p of trail){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=0.93;p.vy*=0.93;const a=1-p.l/p.L;tx.fillStyle=`rgba(${p.c},${(a*0.7).toFixed(3)})`;tx.beginPath();tx.arc(p.x,p.y,0.5+1.9*a,0,6.283);tx.fill()}
+  tx.globalCompositeOperation='source-over';
+  if(trail.length||Math.abs(mx-rx)+Math.abs(my-ry)>0.3)requestAnimationFrame(tick);else{loop=false;lt=0;sp=0}
+ };
+ addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse')return;
+  const t=e.timeStamp/1000;
+  if(pmx!==null){
+   const dt=Math.max(0.008,t-pt),dx=e.clientX-pmx,dy=e.clientY-pmy,d=Math.hypot(dx,dy);
+   sp=sp*0.6+0.4*d/dt;const c=rgb(sp/700),n=Math.min(9,Math.floor(d/4.5));   // about 700 px/s plays "Mach 1"
+   for(let i=0;i<n;i++){const k=i/n;trail.push({x:pmx+dx*k,y:pmy+dy*k,vx:-dx/dt*0.08+(Math.random()-0.5)*70,vy:-dy/dt*0.08+(Math.random()-0.5)*70,l:0,L:0.45+Math.random()*0.35,c})}
+   if(trail.length>700)trail.splice(0,trail.length-700);
+  }else{rx=e.clientX;ry=e.clientY;dot.style.opacity=ring.style.opacity=1}
+  pmx=mx=e.clientX;pmy=my=e.clientY;pt=t;
+  dot.style.transform=`translate(${mx}px,${my}px)`;
+  hov(e.target);
+  if(!loop){loop=true;requestAnimationFrame(tick)}
+ },{passive:true});
+ // the ring changes shape over links (grows) and over the engine (a probe); scrolling can change what is under it
+ function hov(t){const el=t&&t.closest?t.closest('a,button,#flow'):null;ring.classList.toggle('link',!!el&&el.id!=='flow');ring.classList.toggle('probe',!!el&&el.id==='flow')}
+ addEventListener('scroll',()=>{if(pmx!==null)hov(document.elementFromPoint(mx,my))},{passive:true});
+ root.addEventListener('pointerleave',()=>{dot.style.opacity=ring.style.opacity=0;pmx=null});
+
+ hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;lastHover=performance.now()/1000;const r=hero.getBoundingClientRect();cxp=e.clientX-r.left;cyp=e.clientY-r.top;tgt=1;if(!mraf)mraf=requestAnimationFrame(mtick)});   // the ghost probe waits while the mouse is busy here
+ hero.addEventListener('pointerleave',()=>{tgt=0;if(!mraf)mraf=requestAnimationFrame(mtick)});
+
+ for(const f of document.querySelectorAll('.shots figure')){
+  const img=f.querySelector('img');
+  f.addEventListener('pointermove',e=>{const r=img.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;img.style.transform=`perspective(1100px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg) translateY(-4px)`});
+  f.addEventListener('pointerleave',()=>{img.style.transform=''});
+ }
+ for(const b of document.querySelectorAll('.btn')){
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(((e.clientX-r.left)/r.width-0.5)*10).toFixed(1)}px,${(((e.clientY-r.top)/r.height-0.5)*8).toFixed(1)}px)`});
+  b.addEventListener('pointerleave',()=>{b.style.transform=''});
+ }
+}
+still.addEventListener?.('change',()=>{layout();go(!still.matches)});
+}
+</script>
+</body>
+</html>
