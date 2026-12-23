@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fluidity Labs</title>
-<meta name="claude:search" content="Landing page for Fluidity Labs, a startup building design software for liquid rocket engines. A navy page opens with a launch sequence: a to-scale rocket nozzle draws itself, the chamber glows at ignition and flow particles speed up through the throat while a ghost cursor sweeps a Mach probe along the engine. A custom cursor leaves an exhaust trail and bends a faint CFD mesh, and a scroll gauge in Mach colours sits under the menu; further down, a five-step design pipeline, screenshots of the tool, a check against published RS-25 engine data and the project status animate in as you scroll. Also known as a startup homepage or product website.">
-<meta name="description" content="Fluidity Labs builds design software for liquid rocket engines: propellant trade studies, chamber and nozzle sizing, Rao bell contours, heat flux and off-design flow.">
+<meta name="claude:search" content="Landing page for Fluidity Labs, a startup building design software for liquid rocket engines. A navy page opens with a launch sequence: a to-scale rocket nozzle draws itself, the chamber glows at ignition and flow particles speed up through the throat while a ghost cursor sweeps a Mach probe along the engine. A custom cursor leaves an exhaust trail and bends a faint CFD mesh, and a scroll gauge in Mach colours sits under the menu; further down, a five-step design pipeline, a switch between the three engine types the tool designs (sea-level bell, vacuum bell and aerospike), screenshots of the desktop app, a check against published RS-25 engine data and the project status animate in as you scroll. Also known as a startup homepage or product website.">
+<meta name="description" content="Fluidity Labs builds design software for liquid rocket engines: sea-level bells, vacuum bells and aerospikes, from propellant choice to nozzle contour, cooling and off-design flow.">
 <meta property="og:title" content="Fluidity Labs">
 <meta property="og:description" content="Design software for liquid rocket engines, from propellant choice to nozzle flow.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -108,6 +108,27 @@ nav .btn{min-height:44px;padding:0 18px}
 .shots figcaption{margin-top:14px;font-size:15px;color:var(--mist);max-width:60ch}
 @media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
 
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 56px;margin-top:clamp(36px,5vw,64px);padding-top:28px;border-top:1px solid var(--line)}
+.more p{margin-top:8px;color:var(--mist);font-size:16px;max-width:56ch}
+@media(max-width:860px){.more{grid-template-columns:minmax(0,1fr)}}
+
+/* engine types: stacked without script, a switch with it */
+.types{margin-top:clamp(32px,4vw,52px)}
+.tabs:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:460px;margin-bottom:20px;padding:4px;border-radius:8px;background:var(--band);box-shadow:inset 0 0 0 1px var(--line)}
+.tabs button{min-height:44px;border:0;border-radius:5px;background:none;color:var(--mist);font:500 16px/1 Barlow,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--blue);color:#06142b;font-weight:600}
+.types article+article{margin-top:56px}
+.types.on article{margin-top:0}
+.types img{width:100%;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;margin-top:24px;align-items:start}
+.about p{margin-top:8px;color:var(--mist);max-width:56ch}
+.about dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;margin:0}
+.about dt{font-size:14px;color:var(--mist)}
+.about dd{margin:4px 0 0;font:600 22px/1.15 var(--head);font-variant-numeric:tabular-nums}
+.tnote{margin-top:28px;max-width:100ch}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.about dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* validation */
 .check{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:center}
 .check .txt p{margin-top:18px;color:var(--mist);max-width:56ch}
@@ -168,7 +189,7 @@ footer a.small{color:var(--mist)}
 <div class="top">
  <nav class="wrap" aria-label="Main">
   <a class="brand" href="#top" aria-label="Fluidity Labs home"><svg aria-hidden="true"><use href="#mark"/></svg><span>FLUIDITY <b>LABS</b></span></a>
-  <div class="links"><a href="#how">How it works</a><a href="#tool">The tool</a><a href="#check">Validation</a><a href="#status">Status</a></div>
+  <div class="links"><a href="#how">How it works</a><a href="#engines">Engine types</a><a href="#tool">The tool</a><a href="#check">Validation</a><a href="#status">Status</a></div>
   <a class="btn" href="https://www.linkedin.com/company/fluiditylabs" target="_blank" rel="noopener">Follow on LinkedIn</a>
  </nav>
 </div>
@@ -178,7 +199,7 @@ footer a.small{color:var(--mist)}
  <div class="intro wrap">
   <h1 data-rv="split" style="--d:.1s">Rocket engine design, from propellant choice to nozzle flow</h1>
   <div>
-   <p class="lede" data-rv="fade" style="--d:.45s">Fluidity Labs builds design software for liquid rocket engines. Set the thrust, chamber pressure and propellants, and get a sized thrust chamber, a nozzle contour ready to mesh, wall heat flux and off-design behaviour.</p>
+   <p class="lede" data-rv="fade" style="--d:.45s">Fluidity Labs builds design software for liquid rocket engines. Pick a sea-level bell, a vacuum bell or an aerospike, set the thrust, chamber pressure and propellants, and get a sized engine with a nozzle contour ready to mesh.</p>
    <div class="ctas" data-rv="fade" style="--d:.6s"><a class="btn" href="https://www.linkedin.com/company/fluiditylabs" target="_blank" rel="noopener">Follow on LinkedIn</a><a class="btn ghost" href="#how">See how it works</a></div>
   </div>
  </div>
@@ -202,11 +223,11 @@ footer a.small{color:var(--mist)}
  <div class="wrap">
   <div class="head"><h2 data-rv="split">One pipeline, from chemistry to contour</h2><p data-rv="fade" style="--d:.25s">Each step feeds the next, so changing one input updates everything after it.</p></div>
   <ol class="steps" data-rv="steps">
-   <li data-n="1" style="--c:var(--blue);--n:0"><h3>Choose propellants</h3><p>Sweeps LOX with RP-1, methane and hydrogen across mixture ratio using NASA's CEA chemistry, in shifting equilibrium and frozen flow.</p></li>
+   <li data-n="1" style="--c:var(--blue);--n:0"><h3>Choose propellants</h3><p>Sweeps mixture ratio with NASA's CEA chemistry, in equilibrium or frozen flow: LOX with RP-1, methane or hydrogen, and storable N₂O₄ with MMH, UDMH, hydrazine or Aerozine‑50.</p></li>
    <li data-n="2" style="--c:var(--blue);--n:1"><h3>Size the chamber</h3><p>Thrust coefficient, throat area and mass flow from the chemistry, then a chamber sized from its characteristic length L*, with the volume integrated along the real wall.</p></li>
-   <li data-n="3" style="--c:#9fb4d6;--n:2"><h3>Shape the nozzle</h3><p>A Rao thrust-optimised bell at 80 % length and a 15° cone to compare, exported as wall coordinates ready to mesh.</p></li>
-   <li data-n="4" style="--c:var(--orange);--n:3"><h3>Estimate heat flux</h3><p>The Bartz correlation along the wall finds the peak heat load near the throat, with its sensitivity to wall temperature.</p></li>
-   <li data-n="5" style="--c:var(--amber);--n:4"><h3>Check off-design</h3><p>Quasi-1D flow at any ambient pressure: over- and under-expansion, a normal shock inside the nozzle and Summerfield's separation criterion.</p></li>
+   <li data-n="3" style="--c:#9fb4d6;--n:2"><h3>Shape the nozzle</h3><p>A Rao thrust-optimised bell with a 15° cone to compare, or an aerospike spike. Exported as STEP files for CAD and for meshing.</p></li>
+   <li data-n="4" style="--c:var(--orange);--n:3"><h3>Cool and feed it</h3><p>Bartz heat flux along a bell's wall, then regenerative, radiation or ablative cooling. Tank and pump pressures follow, for pump-fed or pressure-fed engines.</p></li>
+   <li data-n="5" style="--c:var(--amber);--n:4"><h3>Test the design</h3><p>Losses from ideal to delivered specific impulse, sensitivity to each input, and bell nozzle flow at any ambient pressure, including shocks and separation.</p></li>
   </ol>
   <div class="trade" data-rv="bars">
    <div><h3>Propellant trade at 7 MPa</h3><p class="small">Peak sea-level specific impulse, each nozzle expanded to sea-level pressure, shifting equilibrium. Methane drives the engine above.</p></div>
@@ -219,22 +240,53 @@ footer a.small{color:var(--mist)}
  </div>
 </section>
 
-<section class="band" id="tool">
+<section class="band" id="engines">
  <div class="wrap">
-  <div class="head"><h2 data-rv="split">A design tool that shows its working</h2><p data-rv="fade" style="--d:.25s">Seven views cover the propellant trade, each sizing step with its equation, nozzle shapes, heat flux, off-design cases, the RS-25 check and a mesh-convergence calculator. The contours, flow theory and heat-flux data for the current design download in one click, ready for CFD.</p></div>
-  <div class="shots">
-   <figure data-rv="fade"><img src="assets/gui_home.png" width="1440" height="885" alt="The design tool: design inputs in a sidebar, a to-scale nozzle shaded by Mach number, and tables of performance, flow and geometry."><figcaption>Design inputs on the left. The nozzle is drawn to scale and shaded by Mach number, with performance, flow and geometry below.</figcaption></figure>
-   <figure data-rv="fade" style="--d:.15s"><img src="assets/gui_off_design.png" width="1100" height="785" alt="Off-design view: a warning that a normal shock sits inside the nozzle, and a pressure plot along the nozzle showing the predicted separation point and the shock."><figcaption>An off-design case at 0.34 MPa chamber pressure: a normal shock sits inside the nozzle, and Summerfield's criterion predicts the flow separates before it.</figcaption></figure>
+  <div class="head"><h2 data-rv="split">Three kinds of engine</h2><p data-rv="fade" style="--d:.25s">Each type has its own inputs, sizing and drawing. These are the app's own drawings, to scale and coloured by Mach number.</p></div>
+  <div class="types" data-rv="fade" style="--d:.15s">
+   <div class="tabs" hidden></div>
+   <article id="t-sea" data-tab="Sea level">
+    <img src="assets/type_sea_level.webp" width="1206" height="624" alt="Cross-section of a compact bell engine with cooling channels in its wall. The plume pinches in after the exit and forms shock diamonds.">
+    <div class="about"><div><h3>Sea-level bell</h3><p>For first stages. Sized for thrust at sea level, with the exit pressure setting the area ratio. The plume pinches in, runs straight or bulges as the exit pressure changes.</p></div>
+    <dl><div><dt>Propellants</dt><dd>LOX/methane</dd></div><div><dt>Thrust, sea level</dt><dd>100 kN</dd></div><div><dt>Isp, sea level</dt><dd>306.0 s</dd></div><div><dt>Exit diameter</dt><dd>398 mm</dd></div></dl></div>
+   </article>
+   <article id="t-vac" data-tab="Vacuum">
+    <img src="assets/type_vacuum.webp" width="1206" height="624" loading="lazy" alt="Cross-section of a vacuum engine in space: a small chamber, a large bell with a glowing wall, and a plume that balloons out past the nozzle lip.">
+    <div class="about"><div><h3>Vacuum bell</h3><p>For upper stages, service modules and landers. Set the area ratio, or fill the largest exit diameter that fits, and compare specific impulse with nozzle size. The wall glows at its computed radiation-cooled temperature.</p></div>
+    <dl><div><dt>Propellants</dt><dd>N₂O₄/MMH</dd></div><div><dt>Thrust, vacuum</dt><dd>27 kN</dd></div><div><dt>Isp, vacuum</dt><dd>342.6 s</dd></div><div><dt>Exit diameter</dt><dd>1,036 mm</dd></div></dl></div>
+   </article>
+   <article id="t-aero" data-tab="Aerospike">
+    <img src="assets/type_aerospike.webp" width="1206" height="624" loading="lazy" alt="Cross-section of an aerospike: a ring-shaped chamber around a central spike with a cut-off base. The exhaust follows the spike and its outer edge is open to the air.">
+    <div class="about"><div><h3>Aerospike</h3><p>For studying altitude compensation. Play an ascent and the plume opens as the air thins, while the flow on the spike stays the same. It is an ideal model, not yet checked against hardware.</p></div>
+    <dl><div><dt>Propellants</dt><dd>LOX/methane</dd></div><div><dt>Thrust, sea level</dt><dd>100 kN</dd></div><div><dt>Isp, sea level</dt><dd>306.8 s</dd></div><div><dt>Spike length</dt><dd>125 mm</dd></div></dl></div>
+   </article>
   </div>
+  <p class="small tnote">Isp is the ideal specific impulse, in shifting equilibrium. The shapes and the Mach numbers inside the bells and along the spike are computed. Plume length, shock diamonds, cooling channels and the aerospike's chamber are illustrative.</p>
  </div>
 </section>
 
-<section class="band alt" id="check">
+<section class="band alt" id="tool">
+ <div class="wrap">
+  <div class="head"><h2 data-rv="split">A design tool that shows its working</h2><p data-rv="fade" style="--d:.25s">A Windows desktop app with sixteen pages, grouped by stage of the work. Change an input and the engine is redesigned. Save designs, compare two side by side, and print an eight-page report.</p></div>
+  <div class="shots">
+   <figure data-rv="fade"><img src="assets/app_engine.webp" width="1800" height="1055" loading="lazy" alt="The desktop app: a page list and design inputs on the left, a to-scale engine with its plume shaded by Mach number, and tables of performance, flow and geometry below."><figcaption>Pages and inputs on the left. The engine and its plume update with the design, with performance, flow and geometry below.</figcaption></figure>
+   <figure data-rv="fade" style="--d:.15s"><img src="assets/app_cooling.webp" width="1276" height="932" loading="lazy" alt="Cooling page: channel and wall inputs, a warning that the hot wall is above its limit, and charts of wall temperature and heat flux along the engine."><figcaption>Regenerative cooling with methane. With 80 channels the wall peaks at 1,062 K, so the app warns that it is over the 800 K limit set for it.</figcaption></figure>
+  </div>
+  <ul class="more" data-rv="fade">
+   <li><h3>Ready for CFD and CAD</h3><p>One export writes three files: a 2D flow domain and a 3D model in STEP, and a set-up sheet with the gas model, boundary conditions and theory values.</p></li>
+   <li><h3>Compare with your CFD</h3><p>Load line probes from STAR-CCM+ and see them over the quasi-1D theory, with the difference at every point.</p></li>
+   <li><h3>Find what matters</h3><p>For a sea-level bell, each input moves by 10 % either way and the whole engine is redesigned, so you can see which ones change the result most.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="check">
  <div class="wrap check">
   <div class="txt">
    <h2 data-rv="split">Checked against the <span style="white-space:nowrap">RS-25</span></h2>
    <p data-rv="fade" style="--d:.2s">At the Space Shuttle main engine's published operating point (2,994 psia chamber pressure, mixture ratio 6.03, area ratio 69), the tool brackets the published vacuum specific impulse: frozen flow comes out 0.4 % low and shifting equilibrium 2.3 % high.</p>
-   <p class="small" data-rv="fade" style="--d:.3s">Published data: L3Harris RS-25 data sheet (2024); K. P. Van Hooser and D. P. Bradley, AIAA SPACE 2011. 81 automated tests cover the gas dynamics, geometry and chemistry, and the mesh-convergence calculator reproduces the worked example in Celik et al. (2008).</p>
+   <p data-rv="fade" style="--d:.25s">For storable propellants it is compared with the Space Shuttle's orbital manoeuvring engine. The ideal vacuum specific impulse comes out 2.9 % (frozen) to 5.9 % (equilibrium) above the published 316 s. It should be higher, because the published figure includes real losses.</p>
+   <p class="small" data-rv="fade" style="--d:.3s">Published data: L3Harris RS-25 data sheet (2024); K. P. Van Hooser and D. P. Bradley, AIAA SPACE 2011; NASA, Orbital Maneuvering System (1998), as cited by Wikipedia. The code has 371 automated tests, covering the physics, geometry, exports and the app itself, and the mesh-convergence calculator reproduces the worked example in Celik et al. (2008).</p>
   </div>
   <div class="scale" data-rv="scale" role="img" aria-label="Vacuum specific impulse scale from 445 to 465 seconds. The tool's prediction band runs from 450.5 s (frozen) to 462.8 s (equilibrium). The published 452.3 s lies inside it.">
    <div class="axis"></div>
@@ -248,12 +300,12 @@ footer a.small{color:var(--mist)}
  </div>
 </section>
 
-<section class="band" id="status">
+<section class="band alt" id="status">
  <div class="wrap">
   <h2 data-rv="split">Where it stands</h2>
   <ul class="status">
-   <li data-rv="fade" style="--c:var(--blue)"><h3>Working now</h3><p>The full design pipeline in an app that runs in your browser, with design files to export for meshing.</p></li>
-   <li data-rv="fade" style="--c:var(--orange);--d:.15s"><h3>In progress</h3><p>CFD verification of the bell nozzle: 2D axisymmetric simulations compared with the quasi-1D theory, with a mesh-convergence study and off-design cases, including a shock inside the nozzle.</p></li>
+   <li data-rv="fade" style="--c:var(--blue)"><h3>Working now</h3><p>Sea-level bell, vacuum bell and aerospike design in a Windows desktop app, with cooling, feed system, off-design and sensitivity studies for the engines they apply to, and files to export for CFD and CAD.</p></li>
+   <li data-rv="fade" style="--c:var(--orange);--d:.15s"><h3>In progress</h3><p>CFD verification of the bell nozzle: 2D axisymmetric simulations compared with the quasi-1D theory, with a mesh-convergence study and off-design cases, including a shock inside the nozzle. The aerospike model still needs checking against test data.</p></li>
   </ul>
   <div class="cta" data-rv="fade">
    <div><h2>Follow the build</h2><p>Updates on Fluidity Labs and the tool as it grows.</p></div>
@@ -478,6 +530,21 @@ if(motion()&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.matches('.figs'))count(e.target)}},{threshold:0.18,rootMargin:'0px 0px -6% 0px'});
  rvs.forEach(e=>io.observe(e));
 }else rvs.forEach(e=>e.classList.add('in'));
+
+/* ---------- engine types: turn the stacked articles into a switch ---------- */
+{
+ const box=document.querySelector('.types'),bar=box.querySelector('.tabs'),arts=[...box.querySelectorAll('article')];
+ const pick=(i,focus)=>arts.forEach((a,k)=>{const b=bar.children[k],on=k===i;a.hidden=!on;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
+ bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Engine type');
+ arts.forEach((a,i)=>{
+  const b=document.createElement('button');b.type='button';b.id=a.id+'-tab';b.textContent=a.dataset.tab;
+  b.setAttribute('role','tab');b.setAttribute('aria-controls',a.id);a.setAttribute('role','tabpanel');a.setAttribute('aria-labelledby',b.id);
+  b.addEventListener('click',()=>pick(i));
+  b.addEventListener('keydown',e=>{const n=arts.length,j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();pick(j,true)}});
+  bar.append(b);
+ });
+ bar.hidden=false;box.classList.add('on');pick(0);
+}
 
 /* ---------- sticky bar, with a scroll gauge in the Mach colours ---------- */
 const bar=document.querySelector('.top');
